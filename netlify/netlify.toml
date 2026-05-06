@@ -1,0 +1,26 @@
+# Netlify deployment config for ASTRO frontend.
+#
+# This file lives at netlify/netlify.toml. Netlify auto-detects it when you
+# point your Netlify site at this subdirectory as the base directory, OR
+# copy this file to the repo root before deploying.
+
+[build]
+  base    = "netlify"
+  command = "python build.py"
+  publish = "dist"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+  # BACKEND_URL is set in the Netlify dashboard → Site settings → Environment variables.
+  # Example: BACKEND_URL = "https://astro-backend.onrender.com"
+
+# Long-lived caching for static assets; HTML is always revalidated.
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

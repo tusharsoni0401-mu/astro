@@ -1,0 +1,36 @@
+# Secrets — never commit these
+.env
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python build / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Cloned repos (created on demand by the git-URL feature)
+.astro_clones/
+
+# Firecrawl scrape cache
+.firecrawl/
+
+# Netlify build output
+netlify/dist/
+
+# Original handoff zip (kept locally, not pushed)
+Q&A Agent.zip

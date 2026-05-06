@@ -1,0 +1,3 @@
+# SPA fallback: any unknown route serves index.html.
+# Status 200 (not 301) keeps the URL in the address bar.
+/*    /index.html   200

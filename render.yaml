@@ -1,0 +1,53 @@
+# Render IaC config for the ASTRO backend.
+# https://render.com/docs/blueprint-spec
+#
+# This file lives at render/render.yaml. To use it, copy it to the
+# repository root before connecting your repo to Render — Render reads
+# render.yaml from the repo root, not subfolders.
+#   PowerShell: Copy-Item render/render.yaml render.yaml
+#   Bash:       cp render/render.yaml render.yaml
+
+services:
+  - type: web
+    name: astro-backend
+    runtime: python
+    plan: free                  # bump to "starter" ($7/mo) for no cold starts
+    region: oregon              # change if you want a closer region
+    branch: main                # the git branch Render auto-deploys from
+
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.server:app --host 0.0.0.0 --port $PORT
+
+    healthCheckPath: /health    # Render pings this; if it fails the deploy is rolled back
+
+    envVars:
+      # Secrets — set the actual values in the Render dashboard.
+      # `sync: false` means Render will not auto-sync them between environments.
+      - key: MIMO_API_KEY
+        sync: false
+      - key: MIMO_BASE_URL
+        value: https://api.xiaomimimo.com/v1
+      - key: MIMO_MODEL
+        value: mimo-v2.5-pro
+
+      # Production hardening — tells the backend to hide /test-mimo
+      # and sanitize error messages.
+      - key: ENV
+        value: production
+
+      # Per-IP cap on /api/ask in a rolling 24h window.
+      - key: RATE_LIMIT_PER_DAY
+        value: "5"
+
+      # CORS: must exactly match your Netlify URL (no trailing slash).
+      # Set this in the dashboard once Netlify gives you a URL.
+      - key: ALLOWED_ORIGINS
+        sync: false
+
+      # Render fronts the service with a proxy that sets X-Forwarded-For.
+      # This lets the rate limiter see real visitor IPs.
+      - key: TRUST_FORWARDED_FOR
+        value: "true"
+
+      - key: PYTHON_VERSION
+        value: 3.11.9

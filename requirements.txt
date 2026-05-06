@@ -1,0 +1,5 @@
+fastapi==0.136.1
+uvicorn[standard]==0.46.0
+openai==2.35.0
+python-dotenv==1.2.2
+pathspec==1.1.1

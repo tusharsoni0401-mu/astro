@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -Command \"Expand-Archive -Path 'Q&A Agent.zip' -DestinationPath . -Force\")",
+      "PowerShell(python --version)"
+    ]
+  }
+}
